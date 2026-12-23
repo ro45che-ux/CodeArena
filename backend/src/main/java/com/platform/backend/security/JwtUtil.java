@@ -53,15 +53,18 @@ public class JwtUtil {
                 .compact();
     }
 
-    /** Returns the email (subject) of a valid token, or null if the token is invalid or expired. */
-    public String validateAndExtractEmail(String token) {
+    public record TokenInfo(String email, long issuedAtSeconds) {}
+
+    /** Returns the subject and issue time of a valid token, or null if it is invalid or expired. */
+    public TokenInfo validate(String token) {
         try {
             Claims claims = Jwts.parserBuilder()
                     .setSigningKey(key)
                     .build()
                     .parseClaimsJws(token)
                     .getBody();
-            return claims.getSubject();
+            long issued = claims.getIssuedAt() == null ? 0 : claims.getIssuedAt().getTime() / 1000;
+            return new TokenInfo(claims.getSubject(), issued);
         } catch (Exception e) {
             return null;
         }
