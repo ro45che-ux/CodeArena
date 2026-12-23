@@ -1,5 +1,6 @@
 package com.platform.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.*;
@@ -21,6 +22,32 @@ public class User {
     private String password;
 
     private String role; // ADMIN or CANDIDATE
+
+    /** True once the owner of the address has proved it (e-mail code or Google). */
+    @JsonIgnore
+    private Boolean emailVerified;
+
+    /** Epoch seconds; login tokens issued before this are rejected. */
+    @JsonIgnore
+    private Long passwordChangedAt;
+
+    @JsonIgnore
+    public boolean isEmailVerified() {
+        return Boolean.TRUE.equals(emailVerified);
+    }
+
+    public void setEmailVerified(boolean emailVerified) {
+        this.emailVerified = emailVerified;
+    }
+
+    @JsonIgnore
+    public Long getPasswordChangedAt() {
+        return passwordChangedAt;
+    }
+
+    public void setPasswordChangedAt(Long passwordChangedAt) {
+        this.passwordChangedAt = passwordChangedAt;
+    }
 
     public Long getId() {
         return id;

@@ -40,10 +40,15 @@ public class JwtFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
 
         if (header != null && header.startsWith("Bearer ")) {
-            String email = jwtUtil.validateAndExtractEmail(header.substring(7));
+            JwtUtil.TokenInfo token = jwtUtil.validate(header.substring(7));
 
-            if (email != null) {
-                userRepository.findByEmail(email).ifPresent(user -> {
+            if (token != null) {
+                userRepository.findByEmail(token.email()).ifPresent(user -> {
+                    // a password reset signs out every session that existed before it
+                    if (user.getPasswordChangedAt() != null
+                            && token.issuedAtSeconds() < user.getPasswordChangedAt()) {
+                        return;
+                    }
                     String role = user.getRole() == null ? "CANDIDATE" : user.getRole();
                     var authentication = new UsernamePasswordAuthenticationToken(
                             user, null, List.of(new SimpleGrantedAuthority("ROLE_" + role)));

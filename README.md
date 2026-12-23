@@ -140,6 +140,8 @@ Every reference solution in `seed_problems.sql` was run through the real judge a
 | `SPRING_DATASOURCE_URL` / `_USERNAME` / `_PASSWORD` | PostgreSQL connection | local dev values |
 | `JWT_SECRET` | Token signing secret, 32+ chars. **Set in production** | random per start |
 | `CORS_ALLOWED_ORIGINS` | Comma-separated front-end origins | localhost + the Render front-end |
+| `GOOGLE_CLIENT_ID` | Turns on "Continue with Google" | off |
+| `BREVO_API_KEY` / `MAIL_FROM` | Turns on e-mail verification codes and password reset (Brevo API; the sender must be verified there) | off |
 | `JUDGE_RUN_TIMEOUT_MS` / `JUDGE_MEMORY_MB` | Per-test time and heap limits | 5000 / 128 |
 | `JUDGE_MAX_CONCURRENT` / `JUDGE_SUBMISSIONS_PER_MINUTE` / `JUDGE_RUNS_PER_MINUTE` | Throttling | 2 / 10 / 30 |
 | `JUDGE_ALLOW_UNSANDBOXED` | Allow running without the Security Manager (Java 24+, dev only) | `false` |

@@ -261,6 +261,100 @@
   gap: 0.5rem;
 }
 
+.reveal-btn {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.form-group input[id='password'],
+.form-group input[id='confirm'] {
+  padding-right: 4rem;
+}
+
+.password-checks {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: -0.75rem 0 1.25rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.password-checks li.ok {
+  color: var(--success);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary-glow);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.reveal-btn:focus-visible,
+.link-btn:focus-visible {
+  outline: 2px solid var(--primary-glow);
+  outline-offset: 2px;
+}
+
+.forgot-row {
+  text-align: right;
+  margin-top: -0.75rem;
+  font-size: 0.85rem;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.google-button {
+  display: flex;
+  justify-content: center;
+  min-height: 40px;
+}
+
+.notice-message {
+  background-color: rgba(0, 184, 148, 0.1);
+  color: var(--success);
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 184, 148, 0.25);
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
 /* Dashboard / Problems Page */
 .dashboard-container {
   padding: 2rem max(2rem, calc((100vw - 1200px) / 2));
