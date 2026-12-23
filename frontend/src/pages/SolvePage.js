@@ -5,21 +5,23 @@ import { ArrowLeftIcon, PlayIcon, SendIcon } from '../icons';
 import { statusLabel } from '../utils';
 import SubmissionHistory from './SubmissionHistory';
 
-const draftKey = (problemId) => `draft:${problemId}`;
+// Drafts are keyed by id AND title: if the database is recreated and ids point to different
+// problems, a draft written for the old problem must not be loaded into the new one.
+const draftKey = (problem) => `draft:${problem.id}:${problem.title || ''}`;
 
-const readDraft = (problemId) => {
-  try { return localStorage.getItem(draftKey(problemId)); } catch (e) { return null; }
+const readDraft = (problem) => {
+  try { return localStorage.getItem(draftKey(problem)); } catch (e) { return null; }
 };
-const writeDraft = (problemId, code) => {
-  try { localStorage.setItem(draftKey(problemId), code); } catch (e) { /* storage may be unavailable */ }
+const writeDraft = (problem, code) => {
+  try { localStorage.setItem(draftKey(problem), code); } catch (e) { /* storage may be unavailable */ }
 };
-const clearDraft = (problemId) => {
-  try { localStorage.removeItem(draftKey(problemId)); } catch (e) { /* ignore */ }
+const clearDraft = (problem) => {
+  try { localStorage.removeItem(draftKey(problem)); } catch (e) { /* ignore */ }
 };
 
 const SolvePage = ({ problem, onBack }) => {
   const template = problem.solutionTemplate || '';
-  const [code, setCode] = useState(() => readDraft(problem.id) ?? template);
+  const [code, setCode] = useState(() => readDraft(problem) ?? template);
   const [busy, setBusy] = useState(null);          // null | 'run' | 'submit'
   const [result, setResult] = useState(null);      // {kind: 'run' | 'submit', ...server fields}
   const [examples, setExamples] = useState([]);
@@ -35,7 +37,7 @@ const SolvePage = ({ problem, onBack }) => {
   }, [problem.id]);
 
   // keep the draft so a refresh or accidental navigation does not lose the user's work
-  useEffect(() => { writeDraft(problem.id, code); }, [problem.id, code]);
+  useEffect(() => { writeDraft(problem, code); }, [problem, code]);
 
   const send = useCallback(async (kind) => {
     setBusy(kind);
@@ -68,7 +70,7 @@ const SolvePage = ({ problem, onBack }) => {
 
   const resetCode = () => {
     if (window.confirm('Reset your code to the starter template?')) {
-      clearDraft(problem.id);
+      clearDraft(problem);
       setCode(template);
     }
   };
